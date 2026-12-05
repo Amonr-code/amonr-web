@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amonr Documentary</title>
+<title>Amonr Documentary | สารคดีประวัติศาสตร์ล้านนา</title>
+<meta name="description" content="สารคดีประวัติศาสตร์ วิถีชีวิต และวัฒนธรรมล้านนา ค้นคว้าและบอกเล่าอย่างพิถีพิถัน โดยคุณอมร หุตะแพทย์">
+<meta name="theme-color" content="#020617">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="Amonr Documentary | สารคดีประวัติศาสตร์ล้านนา">
+<meta property="og:description" content="เปิดหน้าต่างสู่อดีตที่ทรงคุณค่า ผ่านสารคดีประวัติศาสตร์และวัฒนธรรมล้านนา">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020617'/%3E%3Cpath d='M24 18v28l24-14z' fill='%23f59e0b'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#020617;--bg2:#0f172a;--card:#111a2e;--line:#1e293b;--text:#cbd5e1;--mute:#94a3b8;--gold:#f59e0b;--gold2:#d97706;--white:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -11,14 +19,18 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-t
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Thai",system-ui,sans-serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .serif{font-family:"Noto Serif Thai",Georgia,serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(2,6,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(120,53,15,.4)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(2,6,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(120,53,15,.4)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .logo{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--white)}
 .logo b{color:var(--gold)}
 .links{display:flex;gap:28px;font-size:14px}
 .links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;background:none;border:1px solid #334155;border-radius:10px;width:42px;height:42px;padding:0;cursor:pointer;align-items:center;justify-content:center;color:var(--text)}
+.menu-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;padding:10px 18px;font-size:14px;transition:.25s}
 .red{background:#dc2626;color:#fff;box-shadow:0 0 15px rgba(220,38,38,.5)}
 .red:hover{background:#b91c1c}
@@ -31,78 +43,97 @@ h1 span{background:linear-gradient(90deg,#fbbf24,#d97706);-webkit-background-cli
 .lead{max-width:640px;font-size:clamp(16px,2vw,20px);margin:0 0 36px}
 section{padding:88px 0}
 .alt{background:var(--bg2);border-block:1px solid rgba(120,53,15,.25)}
-.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:600;margin:0 0 10px}
 h2{color:var(--white);font-size:clamp(26px,4vw,38px);margin:0 0 16px;line-height:1.3}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.poster{aspect-ratio:4/3;border-radius:14px;border:1px solid #334155;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#78350f,#1c1917 60%,#0f172a);box-shadow:0 0 60px rgba(217,119,6,.2);filter:sepia(.3);transition:filter .6s}
-.poster:hover{filter:none}
-.play{width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(245,158,11,.5);display:flex;align-items:center;justify-content:center}
-.play svg{width:30px;height:30px;fill:#fff;margin-left:4px}
-.sub{color:var(--text);font-size:21px;font-family:"Noto Sans Thai",sans-serif;font-weight:500}
-.link{display:inline-block;color:#fbbf24;font-weight:600;border-bottom:1px solid rgba(251,191,36,.35);padding-bottom:3px;margin-top:10px}
+.section-lead{max-width:620px;margin:0 auto;color:var(--mute)}
 .center{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:48px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:48px;text-align:left}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.3s}
 .card:hover{border-color:rgba(180,83,9,.6);transform:translateY(-4px)}
 .thumb{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;filter:sepia(.2)}
 .t1{background:linear-gradient(135deg,#92400e,#1e293b)}
 .t2{background:linear-gradient(135deg,#1e293b,#78350f)}
 .t3{background:linear-gradient(135deg,#451a03,#0f172a 70%)}
-.thumb svg{width:44px;height:44px;fill:rgba(255,255,255,.8)}
+.thumb{position:relative;overflow:hidden}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb svg{position:relative;z-index:1;width:44px;height:44px;fill:rgba(255,255,255,.9);filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
 .card:hover .thumb svg{fill:var(--gold)}
-.card h4{margin:0;padding:20px 22px 6px;color:#e2e8f0;font-size:17px}
-.card p{margin:0;padding:0 22px 20px;color:#64748b;font-size:14px}
+.card h3{margin:0;padding:20px 22px 6px;color:#e2e8f0;font-size:17px;font-weight:600}
+.card p{margin:0;padding:0 22px 20px;color:#94a3b8;font-size:14px}
 .more{display:inline-flex;margin-top:44px;border:1px solid #334155;border-radius:999px;padding:12px 26px;font-weight:500}
 .more:hover{border-color:var(--gold);color:#fbbf24}
 .avatar{width:80px;height:80px;border-radius:50%;background:var(--bg);border:1px solid rgba(180,83,9,.4);margin:0 auto 28px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--gold)}
 .name{color:#fbbf24;font-size:20px;font-weight:500;margin:0 0 20px}
 blockquote{margin:0 auto;max-width:680px;font-size:18px}
-footer{background:#000;border-top:1px solid var(--line);padding:48px 0;text-align:center;color:#64748b;font-size:14px}
-.soc{display:flex;gap:28px;justify-content:center;margin:20px 0;color:#94a3b8}
+footer{background:#000;border-top:1px solid var(--line);padding:48px 0;text-align:center;color:#94a3b8;font-size:14px}
+.footer-logo{font-size:20px}
+.soc{display:flex;gap:28px;justify-content:center;margin:20px 0;color:#94a3b8;flex-wrap:wrap}
 .soc a:hover{color:#ef4444}
-@media(max-width:760px){.links{display:none}.feat{grid-template-columns:1fr;gap:32px}section{padding:64px 0}.hero{text-align:center}.hero .wrap{display:flex;flex-direction:column;align-items:center}}
+@media(max-width:760px){
+.menu-btn{display:inline-flex}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(2,6,23,.98);border-bottom:1px solid rgba(120,53,15,.4);padding:8px 20px 16px;font-size:16px}
+.links.open{display:flex}
+.links a{padding:12px 0;border-bottom:1px solid var(--line)}
+.links a:last-child{border-bottom:0}
+section{padding:64px 0}
+.hero{text-align:center}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-<a href="#" class="logo serif">Amonr <b>Documentary</b></a>
-<div class="links"><a href="#latest">ผลงานล่าสุด</a><a href="#about">เกี่ยวกับผู้สร้าง</a></div>
+<nav aria-label="เมนูหลัก"><div class="wrap">
+<a href="#top" class="logo serif">Amonr <b>Documentary</b></a>
+<div class="links" id="menu"><a href="#latest">ผลงานล่าสุด</a><a href="#about">เกี่ยวกับผู้สร้าง</a></div>
+<div class="nav-right">
 <a class="btn red" href="https://www.youtube.com/@amonrhapataya2629" target="_blank" rel="noopener noreferrer">▶ ติดตามช่อง</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
 <span class="tag">ค้นพบเรื่องราวทางประวัติศาสตร์แห่งล้านนา</span>
 <h1 class="serif">เปิดหน้าต่างสู่<br><span>อดีตที่ทรงคุณค่า</span></h1>
 <p class="lead">สัมผัสเรื่องราวทางประวัติศาสตร์ วิถีชีวิต และวัฒนธรรมที่ถูกลืมเลือน ผ่านเลนส์ของสารคดีที่เจาะลึกและบอกเล่าอย่างพิถีพิถัน</p>
 <a class="btn gold" href="https://www.youtube.com/@amonrhapataya2629" target="_blank" rel="noopener noreferrer">ชมวิดีโอทั้งหมดบน YouTube →</a>
 </div></header>
 
+<main>
 <section id="latest"><div class="wrap center">
 <h2 class="serif">ผลงานล่าสุด</h2>
-<p style="max-width:620px;margin:0 auto;color:var(--mute)">ติดตามเรื่องราวทางประวัติศาสตร์และวัฒนธรรมใหม่ๆ ที่เราคัดสรรและจัดทำขึ้นเพื่อผู้ชม</p>
-<div class="grid" style="text-align:left">
-<a class="card" href="https://www.youtube.com/@amonrhapataya2629" target="_blank" rel="noopener noreferrer"><div class="thumb t1"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><h4>ร่องรอยอารยธรรมล้านนาในยุคเปลี่ยนผ่าน</h4><p>Amonr Documentary</p></a>
-<a class="card" href="https://www.youtube.com/@amonrhapataya2629" target="_blank" rel="noopener noreferrer"><div class="thumb t2"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><h4>วิถีชีวิตคนเมืองเหนือ มรดกจากอดีตถึงปัจจุบัน</h4><p>Amonr Documentary</p></a>
-<a class="card" href="https://www.youtube.com/@amonrhapataya2629" target="_blank" rel="noopener noreferrer"><div class="thumb t3"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><h4>สถาปัตยกรรมล้านนา ความงามที่ซ่อนเร้น</h4><p>Amonr Documentary</p></a>
+<p class="section-lead">ติดตามเรื่องราวทางประวัติศาสตร์และวัฒนธรรมใหม่ๆ ที่เราคัดสรรและจัดทำขึ้นเพื่อผู้ชม</p>
+<div class="grid">
+<a class="card" href="https://youtu.be/-WZYuIJ0eJg" target="_blank" rel="noopener noreferrer"><div class="thumb t1"><img src="https://img.youtube.com/vi/-WZYuIJ0eJg/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div><h3>จีนเรียกคนไทว่า "ไป่ยี่" — ชื่อเรียกผู้คน หรือแผนที่อำนาจของจักรวรรดิ?</h3><p>Amonr Documentary</p></a>
+<a class="card" href="https://youtu.be/6_wn34M2lqE" target="_blank" rel="noopener noreferrer"><div class="thumb t2"><img src="https://img.youtube.com/vi/6_wn34M2lqE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div><h3>เชลย 30,000 คน ภาษาไทยหายไปไหน?</h3><p>Amonr Documentary</p></a>
+<a class="card" href="https://youtu.be/j6whRG_BXTI" target="_blank" rel="noopener noreferrer"><div class="thumb t3"><img src="https://img.youtube.com/vi/j6whRG_BXTI/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div><h3>เจดีย์ผลแตงโมกลางเชียงใหม่ อัฐิกษัตริย์พม่าอยู่ข้างในจริงหรือ</h3><p>Amonr Documentary</p></a>
 </div>
 <a class="more" href="https://www.youtube.com/@amonrhapataya2629" target="_blank" rel="noopener noreferrer">ดูผลงานทั้งหมดบนช่องของเรา →</a>
 </div></section>
 
 <section id="about" class="alt"><div class="wrap center">
-<div class="avatar">☺</div>
+<div class="avatar" role="img" aria-label="ภาพประจำตัวผู้สร้าง">☺</div>
 <h2 class="serif">เกี่ยวกับผู้สร้าง</h2>
 <p class="name">คุณอมร หุตะแพทย์</p>
 <blockquote>“ความตั้งใจของผมคือการถ่ายทอดเรื่องราวทางประวัติศาสตร์ของภาคเหนือและล้านนา ให้กลับมามีชีวิตอีกครั้ง ผ่านรูปแบบสารคดีที่ค้นคว้ามาอย่างละเอียด เพื่อส่งต่อคุณค่าและเกร็ดความรู้แห่งอดีตให้คนรุ่นหลังได้ศึกษาและชื่นชม”</blockquote>
 </div></section>
+</main>
 
 <footer><div class="wrap">
-<div class="logo serif" style="font-size:20px">Amonr <b>Documentary</b></div>
+<div class="logo serif footer-logo">Amonr <b>Documentary</b></div>
 <div class="soc">
 <a href="https://www.youtube.com/@amonrhapataya2629" target="_blank" rel="noopener noreferrer">YouTube @amonrhapataya2629</a>
-<a href="#" target="_blank" rel="noopener noreferrer">Facebook เพจ 724</a>
+<a href="https://www.facebook.com/724Amonr" target="_blank" rel="noopener noreferrer">Facebook เพจ 724</a>
 </div>
 <p>© <span id="y">2026</span> Amonr Documentary สงวนลิขสิทธิ์ทั้งหมด<br>สร้างสรรค์ผลงานโดย อมร หุตะแพทย์</p>
 </div></footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+var btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+function set(open){menu.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'ปิดเมนู':'เปิดเมนู')}
+btn.addEventListener('click',function(){set(!menu.classList.contains('open'))});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
 </body>
 </html>
