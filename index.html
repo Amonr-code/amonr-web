@@ -100,7 +100,7 @@ section{padding:64px 0}
 <section id="latest"><div class="wrap center">
 <h2 class="serif">ผลงานล่าสุด</h2>
 <p class="section-lead">ติดตามเรื่องราวทางประวัติศาสตร์และวัฒนธรรมใหม่ๆ ที่เราคัดสรรและจัดทำขึ้นเพื่อผู้ชม</p>
-<div class="grid">
+<div class="grid" id="videoGrid">
 <a class="card" href="https://youtu.be/_6_A5f3p8Ek" target="_blank" rel="noopener noreferrer"><div class="thumb t1"><img src="https://img.youtube.com/vi/_6_A5f3p8Ek/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div><h3>เชียงตุง เมืองพี่น้องที่ถูกลืมของเชียงใหม่</h3><p>Amonr Documentary</p></a>
 <a class="card" href="https://youtu.be/LEzI326yKew" target="_blank" rel="noopener noreferrer"><div class="thumb t2"><img src="https://img.youtube.com/vi/LEzI326yKew/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div><h3>เชียงแสน เมืองสุดท้ายที่พม่าไม่ยอมปล่อย</h3><p>Amonr Documentary</p></a>
 <a class="card" href="https://youtu.be/51W76WoV4EM" target="_blank" rel="noopener noreferrer"><div class="thumb t3"><img src="https://img.youtube.com/vi/51W76WoV4EM/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div><h3>the Forest Guardian Spirits of Chiang Mai</h3><p>Amonr Documentary</p></a>
@@ -133,6 +133,62 @@ function set(open){menu.classList.toggle('open',open);btn.setAttribute('aria-exp
 btn.addEventListener('click',function(){set(!menu.classList.contains('open'))});
 menu.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
+<script>
+(async () => {
+  const grid = document.getElementById("videoGrid");
+  if (!grid) return;
+  try {
+    const res = await fetch("/api/latest");
+    if (!res.ok) return;
+    const data = await res.json();
+    const videos = Array.isArray(data.videos) ? data.videos.slice(0, 3) : [];
+    if (!videos.length) return;
+
+    const frag = document.createDocumentFragment();
+    videos.forEach((v, i) => {
+      if (!v || !v.url || !v.title || !v.url.startsWith("https://")) return;
+
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = v.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb t" + ((i % 3) + 1);
+
+      if (v.thumbnail && v.thumbnail.startsWith("https://")) {
+        const img = document.createElement("img");
+        img.src = v.thumbnail;
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        thumb.appendChild(img);
+      }
+
+      thumb.insertAdjacentHTML(
+        "beforeend",
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+      );
+
+      const h3 = document.createElement("h3");
+      h3.textContent = v.title;
+
+      const p = document.createElement("p");
+      p.textContent = "Amonr Documentary";
+
+      a.append(thumb, h3, p);
+      frag.appendChild(a);
+    });
+
+    if (frag.childNodes.length) {
+      grid.replaceChildren(frag);
+    }
+  } catch (_) {
+    // ??????????????????????????????
+  }
 })();
 </script>
 </body>
