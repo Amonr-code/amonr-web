@@ -1554,6 +1554,17 @@
       }
     };
 
+       // เปิดแสดงเฉพาะจังหวัดที่มีข้อมูลครบแล้ว (ค่อยเอา // ออกเมื่อพร้อมเปิดจังหวัดเพิ่ม)
+    const ACTIVE_PROVINCES = [
+      "chiang-mai",
+      // "lampang",
+      // "chiang-rai",
+      // "lamphun",
+      // "nan",
+      // "phrae",
+      // "phayao",
+      // "mae-hong-son"
+    ];
     let currentLang = "en";
     let currentProvinceKey = "chiang-mai";
     let currentSiteFilter = "all";
@@ -1567,7 +1578,9 @@
 
     function updateUrlParams() {
       const urlHint = document.getElementById("urlHint");
-      urlHint.textContent = `/lanna?province=${currentProvinceKey}&lang=${currentLang}`;
+      if (urlHint) {
+        urlHint.textContent = `/lanna?province=${currentProvinceKey}&lang=${currentLang}`;
+      }
       try {
         const url = new URL(window.location.href);
         url.searchParams.set("province", currentProvinceKey);
@@ -1579,7 +1592,15 @@
     }
 
     function renderProvinceTabs() {
-      provinceTabsContainer.innerHTML = Object.keys(PROVINCES).map((key) => {
+      const provinceBar = provinceTabsContainer.closest(".province-bar");
+      if (ACTIVE_PROVINCES.length <= 1) {
+        if (provinceBar) provinceBar.style.display = "none";
+        provinceTabsContainer.innerHTML = "";
+        return;
+      }
+
+      if (provinceBar) provinceBar.style.display = "";
+      provinceTabsContainer.innerHTML = ACTIVE_PROVINCES.map((key) => {
         const isActive = key === currentProvinceKey;
         const label = PROVINCES[key].name[currentLang];
         return `<button type="button" class="province-tab ${isActive ? "active" : ""}" data-province="${key}" role="tab" aria-selected="${isActive}">${label}</button>`;
@@ -1594,6 +1615,7 @@
         });
       });
     }
+
 
     function renderSites(data) {
       const sitesGrid = document.getElementById("sitesGrid");
@@ -1767,7 +1789,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        affModal.classList.remove("open");
+           affModal.classList.remove("open");
         privacyModal.classList.remove("open");
       }
     });
@@ -1776,7 +1798,7 @@
     const params = new URLSearchParams(window.location.search);
     const pParam = params.get("province");
     const lParam = params.get("lang");
-    if (pParam && PROVINCES[pParam]) currentProvinceKey = pParam;
+    if (pParam && ACTIVE_PROVINCES.includes(pParam)) currentProvinceKey = pParam;
     if (lParam === "th" || lParam === "en") currentLang = lParam;
 
     renderAll();
