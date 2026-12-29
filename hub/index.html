@@ -11,6 +11,8 @@
 <meta property="og:title" content="Lanna Historical &amp; Travel Hub — Amonr Documentary">
 <meta property="og:description" content="คู่มือประวัติศาสตร์และการเดินทางทั้ง 8 จังหวัดล้านนา สองภาษา (ไทย/อังกฤษ) สำหรับผู้ชม Amonr Documentary">
 <meta property="og:image" content="https://amonr-web.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://amonr-web.vercel.app/og-image.jpg">
   <style>
@@ -769,7 +771,7 @@
       <a class="brand" href="https://amonr-web.vercel.app/" target="_blank" rel="noopener">
         <span class="brand-mark">A</span>
         <span>AMONR DOCUMENTARY</span>
-        <span class="route-pill">/lanna</span>
+        <span class="route-pill">/hub</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#essentials" id="navEssentials">Travel Essentials</a>
@@ -814,7 +816,7 @@
     <div class="province-bar">
       <div class="container province-bar-inner">
         <div class="province-tabs" role="tablist" aria-label="Select Lanna Province" id="provinceTabs"></div>
-        <div class="url-hint" id="urlHint">/lanna?province=chiang-mai&amp;lang=en</div>
+        <div class="url-hint" id="urlHint">/hub/?province=chiang-mai&amp;lang=en</div>
       </div>
     </div>
 
@@ -909,9 +911,9 @@
         sitesKicker: "Documentary Companion Directory",
         sitesTitle: (name) => `Historic Sites in ${name}`,
         sitesDescHasSites: (name) => `Key archaeological and cultural landmarks in ${name} covered in Amonr Documentary.`,
-        sitesDescEmpty: (name) => `Add verified historic sites for ${name} inside the PROVINCES config as you publish new episodes.`,
-        emptyTitle: (name) => `${name} Episode Directory Ready`,
-        emptyBody: (name, key) => `No ${name} documentary sites have been added yet. As you publish ${name} episodes, add each landmark to <code>PROVINCES["${key}"].sites</code> while your 4 Travelpayouts cards above remain live immediately.`,
+        sitesDescEmpty: (name) => `Historic sites and documentary locations in ${name} are currently being compiled.`,
+        emptyTitle: (name) => `${name} Historical Guide Coming Soon`,
+        emptyBody: (name) => `We are currently researching and compiling verified historic landmarks in ${name} for upcoming Amonr Documentary episodes. Please check back soon.`,
         disclosureTitle: "Affiliate Disclosure",
         disclosureText: "Some links on this page are affiliate links. If you book tours, transport, accommodation, or travel services through them, Amonr Documentary may earn a small commission at no extra cost to you. Thank you for supporting independent historical research.",
         footerSub: "Lanna Historical Documentary • Northern Thailand",
@@ -941,9 +943,9 @@
         sitesKicker: "ทำเนียบโบราณสถานประกอบสารคดี",
         sitesTitle: (name) => `สถานที่ประวัติศาสตร์ใน${name}`,
         sitesDescHasSites: (name) => `โบราณสถานและเส้นทางประวัติศาสตร์สำคัญใน${name} ที่นำเสนอในสารคดีของ Amonr Documentary`,
-        sitesDescEmpty: (name) => `เพิ่มรายชื่อโบราณสถานของ${name} ในตัวแปร PROVINCES ได้ทันทีเมื่อคุณเผยแพร่สารคดีตอนใหม่`,
-        emptyTitle: (name) => `พร้อมเพิ่มสารคดีของ${name}`,
-        emptyBody: (name, key) => `ยังไม่ได้เพิ่มรายชื่อสถานที่ประวัติศาสตร์ของ${name} คุณสามารถเพิ่มข้อมูลใน <code>PROVINCES["${key}"].sites</code> เมื่อลงคลิปใหม่ โดยการ์ด Travelpayouts ทั้ง 4 หมวดด้านบนพร้อมใช้งานได้ทันที`,
+        sitesDescEmpty: (name) => `กำลังอยู่ระหว่างรวบรวมข้อมูลโบราณสถานและเส้นทางประวัติศาสตร์ในจังหวัด${name}`,
+        emptyTitle: (name) => `กำลังรวบรวมข้อมูลประวัติศาสตร์จังหวัด${name}`,
+        emptyBody: (name) => `ทีมงาน Amonr Documentary กำลังอยู่ระหว่างค้นคว้าและรวบรวมข้อมูลโบราณสถานในจังหวัด${name} เพื่อนำมาลงในหน้าคู่มือนี้เร็ว ๆ นี้ครับ`,
         disclosureTitle: "คำชี้แจงลิงก์พันธมิตร (Affiliate Disclosure)",
         disclosureText: "ลิงก์บางส่วนในหน้านี้เป็นลิงก์พันธมิตร (Affiliate Links) หากคุณจองทัวร์ การเดินทาง ที่พัก หรือบริการท่องเที่ยวผ่านลิงก์เหล่านี้ ช่อง Amonr Documentary อาจได้รับค่าคอมมิชชันเล็กน้อยโดยไม่เพิ่มค่าใช้จ่ายใด ๆ ให้กับคุณ ขอบคุณที่ร่วมสนับสนุนงานวิจัยประวัติศาสตร์อิสระครับ",
         footerSub: "สารคดีประวัติศาสตร์ล้านนา • ภาคเหนือ ประเทศไทย",
@@ -963,7 +965,7 @@
 
     // =========================================================================
     // CENTRALIZED BILINGUAL LANNA HUB CONFIG (8 PROVINCES)
-    // Link directly: /lanna?province=chiang-mai&lang=th
+    // Link directly: /hub/?province=chiang-mai&lang=th
     // =========================================================================
     const PROVINCES = {
       "chiang-mai": {
@@ -992,7 +994,7 @@
           {
             key: "tours",
             category: { en: "Tours & Heritage", th: "ทัวร์และเส้นทางมรดก" },
-            partner: "Klook / GetYourGuide",
+            partner: "Klook",
             title: { en: "Doi Suthep, Wat Pha Lat & Old City Tours", th: "ทัวร์ดอยสุเทพ วัดผาลาด และวัดโบราณเมืองเก่า" },
             desc: {
               en: "Walk the historic 14th-century Monk's Trail to Wat Pha Lat, visit Wat Phra That Doi Suthep, or explore Chiang Mai's ancient Lanna temples with a local guide.",
@@ -1035,13 +1037,19 @@
           {
             key: "esim",
             category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
-            partner: "Airalo / Yesim",
+            partner: "Airalo",
             title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
             desc: {
               en: "Set up reliable mobile data before you land in Thailand for offline maps, temple audio guides, and navigating the mountain trails around Chiang Mai.",
-                       subId: "web_chiangmai_esim",
-            url: "https://airalo.tpk.mx/hMbAHq2l",
- "All Sites", th: "ทั้งหมด" } },
+              th: "ตั้งค่าอินเทอร์เน็ตมือถือล่วงหน้าก่อนเดินทางถึงไทย เพื่อใช้แผนที่ออฟไลน์และนำทางตลอดทริปเชียงใหม่"
+            },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_chiangmai_esim",
+            url: "https://airalo.tpk.mx/hMbAHq2l"
+          }
+        ],
+        filters: [
+          { id: "all", label: { en: "All Sites", th: "ทั้งหมด" } },
           { id: "mountain", label: { en: "Doi Suthep Mountain", th: "โซนดอยสุเทพ" } },
           { id: "city", label: { en: "Old City & Foothills", th: "เมืองเก่าและเชิงดอย" } }
         ],
@@ -1096,10 +1104,10 @@
           label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
           title: { en: "Chiang Rai Documentary Companion", th: "คู่มือประกอบสารคดีเชียงราย" },
           desc: {
-            en: "One permanent link for all Chiang Rai episodes. Add your Chiang Rai Travelpayouts Deep Links once and reuse this tab across every video.",
-            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดเชียงราย วางลิงก์ Travelpayouts ครั้งเดียวและใช้ซ้ำได้ทุกตอน"
+            en: "Companion guide for upcoming Amonr Documentary episodes, historic landmarks, and travel planning.",
+            th: "คู่มือประกอบสารคดีช่อง Amonr Documentary รวมข้อมูลประวัติศาสตร์และแนวทางวางแผนการเดินทาง"
           },
-          tags: { en: ["Reusable Hub", "Chiang Rai, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "เชียงราย, ล้านนา"] }
+          tags: { en: ["Coming Soon", "Chiang Rai, Lanna"], th: ["เร็ว ๆ นี้", "เชียงราย, ล้านนา"] }
         },
         essentials: [
           {
@@ -1162,10 +1170,10 @@
           label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
           title: { en: "Lamphun Documentary Companion", th: "คู่มือประกอบสารคดีลำพูน" },
           desc: {
-            en: "One permanent link for all Lamphun episodes. Reuse this tab across YouTube and Facebook without creating a new landing page for each video.",
-            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดลำพูน ใช้ซ้ำได้ทั้ง YouTube และ Facebook"
+            en: "Companion guide for upcoming Amonr Documentary episodes, historic landmarks, and travel planning.",
+            th: "คู่มือประกอบสารคดีช่อง Amonr Documentary รวมข้อมูลประวัติศาสตร์และแนวทางวางแผนการเดินทาง"
           },
-          tags: { en: ["Reusable Hub", "Lamphun, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "ลำพูน, ล้านนา"] }
+          tags: { en: ["Coming Soon", "Lamphun, Lanna"], th: ["เร็ว ๆ นี้", "ลำพูน, ล้านนา"] }
         },
         essentials: [
           {
@@ -1228,10 +1236,10 @@
           label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
           title: { en: "Lampang Documentary Companion", th: "คู่มือประกอบสารคดีลำปาง" },
           desc: {
-            en: "One permanent link for all Lampang episodes. Configure your 4 Travelpayouts Deep Links once and point every Lampang clip here.",
-            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดลำปาง ตั้งค่าลิงก์ 4 หมวดครั้งเดียวใช้ได้ตลอดปี"
+            en: "Companion guide for upcoming Amonr Documentary episodes, historic landmarks, and travel planning.",
+            th: "คู่มือประกอบสารคดีช่อง Amonr Documentary รวมข้อมูลประวัติศาสตร์และแนวทางวางแผนการเดินทาง"
           },
-          tags: { en: ["Reusable Hub", "Lampang, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "ลำปาง, ล้านนา"] }
+          tags: { en: ["Coming Soon", "Lampang, Lanna"], th: ["เร็ว ๆ นี้", "ลำปาง, ล้านนา"] }
         },
         essentials: [
           {
@@ -1294,10 +1302,10 @@
           label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
           title: { en: "Nan Documentary Companion", th: "คู่มือประกอบสารคดีน่าน" },
           desc: {
-            en: "One permanent link for all Nan episodes. Add your Nan Travelpayouts Deep Links once and reuse this tab for every clip.",
-            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดน่าน วางลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+            en: "Companion guide for upcoming Amonr Documentary episodes, historic landmarks, and travel planning.",
+            th: "คู่มือประกอบสารคดีช่อง Amonr Documentary รวมข้อมูลประวัติศาสตร์และแนวทางวางแผนการเดินทาง"
           },
-          tags: { en: ["Reusable Hub", "Nan, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "น่าน, ล้านนา"] }
+          tags: { en: ["Coming Soon", "Nan, Lanna"], th: ["เร็ว ๆ นี้", "น่าน, ล้านนา"] }
         },
         essentials: [
           {
@@ -1360,10 +1368,10 @@
           label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
           title: { en: "Phrae Documentary Companion", th: "คู่มือประกอบสารคดีแพร่" },
           desc: {
-            en: "One permanent link for all Phrae episodes. Add your Phrae Travelpayouts Deep Links once and reuse this tab across every video.",
-            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดแพร่ วางลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+            en: "Companion guide for upcoming Amonr Documentary episodes, historic landmarks, and travel planning.",
+            th: "คู่มือประกอบสารคดีช่อง Amonr Documentary รวมข้อมูลประวัติศาสตร์และแนวทางวางแผนการเดินทาง"
           },
-          tags: { en: ["Reusable Hub", "Phrae, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "แพร่, ล้านนา"] }
+          tags: { en: ["Coming Soon", "Phrae, Lanna"], th: ["เร็ว ๆ นี้", "แพร่, ล้านนา"] }
         },
         essentials: [
           {
@@ -1426,10 +1434,10 @@
           label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
           title: { en: "Phayao Documentary Companion", th: "คู่มือประกอบสารคดีพะเยา" },
           desc: {
-            en: "One permanent link for all Phayao episodes. Configure your 4 Travelpayouts Deep Links once and reuse this tab for every clip.",
-            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดพะเยา ตั้งค่าลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+            en: "Companion guide for upcoming Amonr Documentary episodes, historic landmarks, and travel planning.",
+            th: "คู่มือประกอบสารคดีช่อง Amonr Documentary รวมข้อมูลประวัติศาสตร์และแนวทางวางแผนการเดินทาง"
           },
-          tags: { en: ["Reusable Hub", "Phayao, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "พะเยา, ล้านนา"] }
+          tags: { en: ["Coming Soon", "Phayao, Lanna"], th: ["เร็ว ๆ นี้", "พะเยา, ล้านนา"] }
         },
         essentials: [
           {
@@ -1492,10 +1500,10 @@
           label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
           title: { en: "Mae Hong Son Documentary Companion", th: "คู่มือประกอบสารคดีแม่ฮ่องสอน" },
           desc: {
-            en: "One permanent link for all Mae Hong Son & Pai episodes. Add your Travelpayouts Deep Links once and reuse this tab across every video.",
-            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดแม่ฮ่องสอนและปาย วางลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+            en: "Companion guide for upcoming Amonr Documentary episodes, historic landmarks, and travel planning.",
+            th: "คู่มือประกอบสารคดีช่อง Amonr Documentary รวมข้อมูลประวัติศาสตร์และแนวทางวางแผนการเดินทาง"
           },
-          tags: { en: ["Reusable Hub", "Mae Hong Son, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "แม่ฮ่องสอน, ล้านนา"] }
+          tags: { en: ["Coming Soon", "Mae Hong Son, Lanna"], th: ["เร็ว ๆ นี้", "แม่ฮ่องสอน, ล้านนา"] }
         },
         essentials: [
           {
@@ -1573,7 +1581,7 @@
     function updateUrlParams() {
       const urlHint = document.getElementById("urlHint");
       if (urlHint) {
-        urlHint.textContent = `/lanna?province=${currentProvinceKey}&lang=${currentLang}`;
+        urlHint.textContent = `/hub/?province=${currentProvinceKey}&lang=${currentLang}`;
       }
       try {
         const url = new URL(window.location.href);
