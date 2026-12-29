@@ -1,0 +1,1783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanna Historical &amp; Travel Hub — Amonr Documentary</title>
+  <meta name="description" content="A bilingual (EN/TH) reusable companion guide for Amonr Documentary viewers exploring the history, temples, and travel essentials across all 8 Lanna provinces.">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --border: #e3ddd0;
+      --ink: #181a1f;
+      --muted: #5c616e;
+      --gold: #9a7022;
+      --gold-hover: #7f5a18;
+      --gold-soft: #f5eedf;
+      --dark: #15181e;
+      --dark-ink: #f7f5f0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 8px rgba(24, 26, 31, 0.05), 0 1px 2px rgba(24, 26, 31, 0.04);
+      --shadow-lg: 0 16px 40px rgba(24, 26, 31, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Sarabun", "Noto Sans Thai", Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", "Sarabun", Times, serif;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--dark);
+      color: #e4c17a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .route-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .lang-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .lang-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      background: var(--surface-alt);
+      border-color: #cfc6b4;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 44px;
+      background: linear-gradient(180deg, #171a21 0%, #232732 100%);
+      color: var(--dark-ink);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e2be76;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #cbd1dc;
+      margin: 0 0 24px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid #e2be76;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(226, 190, 118, 0.28);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .hero-card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #e2be76;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-card h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      color: #cbd1dc;
+      margin: 0 0 16px;
+    }
+
+    .hero-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #e2be76;
+    }
+
+    .hero-card-meta span {
+      background: rgba(226, 190, 118, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Province Switcher Bar */
+    .province-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .province-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .province-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .province-tab {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .province-tab:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .province-tab.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .province-tab:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .url-hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.25;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Travel Essentials Grid */
+    .essentials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .essential-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .essential-card:hover {
+      border-color: #cbb996;
+      box-shadow: 0 6px 20px rgba(24, 26, 31, 0.08);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .partner-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .essential-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .essential-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-btn {
+      width: 100%;
+    }
+
+    /* Filter Bar & Historic Sites */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .sites-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .site-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .site-card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .site-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .empty-sites {
+      background: var(--surface);
+      border: 1px dashed #cfc6b4;
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty-sites strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    /* Disclosure Box */
+    .disclosure-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .disclosure-box strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: #aeb6c4;
+      padding: 40px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-links a,
+    .footer-link-btn {
+      color: #cbd1dc;
+      font: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-links a:hover,
+    .footer-link-btn:hover {
+      color: #e2be76;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 24, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-body p {
+      margin: 0 0 12px;
+    }
+
+    .code-snippet {
+      background: #181a1f;
+      color: #e2be76;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 720px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.85fr;
+      }
+
+      .essentials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sites-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://amonr-web.vercel.app/" target="_blank" rel="noopener">
+        <span class="brand-mark">A</span>
+        <span>AMONR DOCUMENTARY</span>
+        <span class="route-pill">/lanna</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#essentials" id="navEssentials">Travel Essentials</a>
+        <a href="#sites" id="navSites">Historic Sites</a>
+        <a href="#disclosure" id="navDisclosure">Disclosure</a>
+      </nav>
+      <div class="header-right">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="th">ไทย</button>
+        </div>
+        <a class="header-cta" id="headerCta" href="https://amonr-web.vercel.app/" target="_blank" rel="noopener">
+          Main Website &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" id="heroEyebrow"></span>
+          <h1 id="heroTitle"></h1>
+          <p id="heroDesc"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#essentials" id="heroBtnPlan">Plan Your Visit</a>
+            <a class="btn btn-ghost-dark" href="#sites" id="heroBtnSites">Featured Historic Sites</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured Series">
+          <div class="hero-card-label" id="featuredLabel"></div>
+          <h2 id="featuredTitle"></h2>
+          <p id="featuredDesc"></p>
+          <div class="hero-card-meta" id="featuredMeta"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Single-Page Province Switcher -->
+    <div class="province-bar">
+      <div class="container province-bar-inner">
+        <div class="province-tabs" role="tablist" aria-label="Select Lanna Province" id="provinceTabs"></div>
+        <div class="url-hint" id="urlHint">/lanna?province=chiang-mai&amp;lang=en</div>
+      </div>
+    </div>
+
+    <section id="essentials" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker" id="essentialsKicker"></div>
+          <h2 class="section-title" id="essentialsTitle"></h2>
+          <p class="section-desc" id="essentialsDesc"></p>
+        </div>
+
+        <div class="essentials-grid" id="essentialsGrid"></div>
+      </div>
+    </section>
+
+    <section id="sites" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker" id="sitesKicker"></div>
+          <h2 class="section-title" id="sitesTitle"></h2>
+          <p class="section-desc" id="sitesDesc"></p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter historic sites by area" id="siteFilterBar"></div>
+        <div class="sites-grid" id="sitesGrid"></div>
+      </div>
+    </section>
+
+    <section id="disclosure" class="section">
+      <div class="container">
+        <div class="disclosure-box">
+          <strong id="disclosureTitle"></strong>
+          <span id="disclosureText"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Amonr Documentary</div>
+        <div id="footerSub"></div>
+      </div>
+      <div class="footer-links">
+        <a href="https://amonr-web.vercel.app/" target="_blank" rel="noopener" id="footerMainSite"></a>
+        <button type="button" class="footer-link-btn" id="openPrivacyBtn"></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Affiliate Link Setup Modal -->
+  <div class="modal-backdrop" id="affiliateModal" role="dialog" aria-modal="true" aria-labelledby="affModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="affModalTitle">Travelpayouts Deep Link Setup</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="affModalBody"></div>
+      <button type="button" class="btn btn-secondary" data-close-modal id="affModalCloseBtn" style="width:100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="privacyModalTitle">Privacy Policy</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="privacyModalBody"></div>
+      <button type="button" class="btn btn-secondary" data-close-modal id="privacyModalCloseBtn" style="width:100%;">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // UI TRANSLATIONS (EN / TH)
+    // =========================================================================
+    const UI = {
+      en: {
+        navEssentials: "Travel Essentials",
+        navSites: "Historic Sites",
+        navDisclosure: "Disclosure",
+        headerCta: "Main Website →",
+        heroBtnPlan: "Plan Your Visit",
+        heroBtnSites: "Featured Historic Sites",
+        heroEyebrowPrefix: "Lanna Historical & Travel Hub",
+        essentialsKicker: (name) => `Plan Your ${name} Journey`,
+        essentialsTitle: (name) => `${name} Travel Essentials`,
+        essentialsDesc: (name) => `Trusted travel services curated for international visitors following our ${name} documentaries. One reusable hub for tours, transport, stays, and connectivity.`,
+        sitesKicker: "Documentary Companion Directory",
+        sitesTitle: (name) => `Historic Sites in ${name}`,
+        sitesDescHasSites: (name) => `Key archaeological and cultural landmarks in ${name} covered in Amonr Documentary.`,
+        sitesDescEmpty: (name) => `Add verified historic sites for ${name} inside the PROVINCES config as you publish new episodes.`,
+        emptyTitle: (name) => `${name} Episode Directory Ready`,
+        emptyBody: (name, key) => `No ${name} documentary sites have been added yet. As you publish ${name} episodes, add each landmark to <code>PROVINCES["${key}"].sites</code> while your 4 Travelpayouts cards above remain live immediately.`,
+        disclosureTitle: "Affiliate Disclosure",
+        disclosureText: "Some links on this page are affiliate links. If you book tours, transport, accommodation, or travel services through them, Amonr Documentary may earn a small commission at no extra cost to you. Thank you for supporting independent historical research.",
+        footerSub: "Lanna Historical Documentary • Northern Thailand",
+        footerMainSite: "Main Website",
+        privacyBtn: "Privacy Policy",
+        closeBtn: "Close",
+        privacyTitle: "Privacy Policy",
+        privacyHtml: `
+          <p><strong>Amonr Documentary</strong> respects your privacy. This Lanna Travel Hub does not collect, store, or sell personal information directly.</p>
+          <p>When you click an outbound travel partner link (such as Klook, GetYourGuide, 12Go Asia, Agoda, Trip.com, or Airalo via Travelpayouts), those third-party partners may use cookies to attribute bookings and process your travel reservations under their own privacy policies.</p>
+          <p>By using outbound links on this page, you acknowledge that you are leaving amonr-web.vercel.app and visiting an external travel provider.</p>
+        `,
+        affReady: "This button is ready for your <strong>Travelpayouts Deep Link</strong>. No placeholder URL is active yet.",
+        affDeploy: "Once you paste your generated link into <code>PROVINCES</code> and deploy to Vercel, clicking this button will open your tracked partner page in a new tab."
+      },
+      th: {
+        navEssentials: "วางแผนการเดินทาง",
+        navSites: "สถานที่ประวัติศาสตร์",
+        navDisclosure: "คำชี้แจงลิงก์พันธมิตร",
+        headerCta: "เว็บไซต์หลัก →",
+        heroBtnPlan: "วางแผนการเดินทาง",
+        heroBtnSites: "สถานที่ประวัติศาสตร์เด่น",
+        heroEyebrowPrefix: "ศูนย์รวมข้อมูลประวัติศาสตร์และการเดินทางล้านนา",
+        essentialsKicker: (name) => `วางแผนเที่ยว${name}`,
+        essentialsTitle: (name) => `คู่มือเดินทางและจองบริการ${name}`,
+        essentialsDesc: (name) => `รวมบริการท่องเที่ยวที่คัดสรรสำหรับผู้ชมสารคดี${name} จากช่อง Amonr Documentary ครบทั้งทัวร์ การเดินทาง ที่พัก และ eSIM ในหน้าเดียว`,
+        sitesKicker: "ทำเนียบโบราณสถานประกอบสารคดี",
+        sitesTitle: (name) => `สถานที่ประวัติศาสตร์ใน${name}`,
+        sitesDescHasSites: (name) => `โบราณสถานและเส้นทางประวัติศาสตร์สำคัญใน${name} ที่นำเสนอในสารคดีของ Amonr Documentary`,
+        sitesDescEmpty: (name) => `เพิ่มรายชื่อโบราณสถานของ${name} ในตัวแปร PROVINCES ได้ทันทีเมื่อคุณเผยแพร่สารคดีตอนใหม่`,
+        emptyTitle: (name) => `พร้อมเพิ่มสารคดีของ${name}`,
+        emptyBody: (name, key) => `ยังไม่ได้เพิ่มรายชื่อสถานที่ประวัติศาสตร์ของ${name} คุณสามารถเพิ่มข้อมูลใน <code>PROVINCES["${key}"].sites</code> เมื่อลงคลิปใหม่ โดยการ์ด Travelpayouts ทั้ง 4 หมวดด้านบนพร้อมใช้งานได้ทันที`,
+        disclosureTitle: "คำชี้แจงลิงก์พันธมิตร (Affiliate Disclosure)",
+        disclosureText: "ลิงก์บางส่วนในหน้านี้เป็นลิงก์พันธมิตร (Affiliate Links) หากคุณจองทัวร์ การเดินทาง ที่พัก หรือบริการท่องเที่ยวผ่านลิงก์เหล่านี้ ช่อง Amonr Documentary อาจได้รับค่าคอมมิชชันเล็กน้อยโดยไม่เพิ่มค่าใช้จ่ายใด ๆ ให้กับคุณ ขอบคุณที่ร่วมสนับสนุนงานวิจัยประวัติศาสตร์อิสระครับ",
+        footerSub: "สารคดีประวัติศาสตร์ล้านนา • ภาคเหนือ ประเทศไทย",
+        footerMainSite: "เว็บไซต์หลัก",
+        privacyBtn: "นโยบายความเป็นส่วนตัว",
+        closeBtn: "ปิดหน้าต่าง",
+        privacyTitle: "นโยบายความเป็นส่วนตัว (Privacy Policy)",
+        privacyHtml: `
+          <p><strong>Amonr Documentary</strong> เคารพความเป็นส่วนตัวของคุณ หน้า Lanna Travel Hub นี้ไม่มีการเก็บ บันทึก หรือขายข้อมูลส่วนบุคคลของคุณโดยตรง</p>
+          <p>เมื่อคุณคลิกลิงก์พันธมิตรด้านการท่องเที่ยว (เช่น Klook, GetYourGuide, 12Go Asia, Agoda, Trip.com หรือ Airalo ผ่านระบบ Travelpayouts) เว็บไซต์ปลายทางอาจใช้คุกกี้เพื่อบันทึกการจองและให้บริการตามนโยบายความเป็นส่วนตัวของแต่ละแพลตฟอร์ม</p>
+          <p>การคลิกลิงก์ออกนอกเว็บไซต์ถือว่าคุณรับทราบว่ากำลังออกจาก amonr-web.vercel.app ไปยังผู้ให้บริการท่องเที่ยวภายนอก</p>
+        `,
+        affReady: "ปุ่มนี้พร้อมสำหรับการวาง <strong>Travelpayouts Deep Link</strong> ของคุณแล้ว (ยังไม่ได้ใส่ URL จริง)",
+        affDeploy: "เมื่อนำลิงก์ที่สร้างจาก Travelpayouts มาวางในตัวแปร <code>PROVINCES</code> และอัปขึ้น Vercel แล้ว การกดปุ่มนี้จะเปิดหน้าจองของแบรนด์ในแท็บใหม่ทันที"
+      }
+    };
+
+    // =========================================================================
+    // CENTRALIZED BILINGUAL LANNA HUB CONFIG (8 PROVINCES)
+    // Link directly: /lanna?province=chiang-mai&lang=th
+    // =========================================================================
+    const PROVINCES = {
+      "chiang-mai": {
+        name: { en: "Chiang Mai", th: "เชียงใหม่" },
+        heroTitle: {
+          en: "Explore Chiang Mai Beyond the Legend",
+          th: "ตามรอยเชียงใหม่ แยกแยะตำนานกับหลักฐานประวัติศาสตร์"
+        },
+        heroDesc: {
+          en: "A companion guide for viewers of Amonr Documentary. Whether you just watched our episodes on Wat Phra That Doi Suthep, the ancient Monk's Trail, or Chiang Mai's Old City, use this hub to explore the real sites and plan your journey.",
+          th: "หน้าคู่มือสำหรับผู้ชมช่อง Amonr Documentary ไม่ว่าคุณจะเพิ่งรับชมสารคดีวัดพระธาตุดอยสุเทพ เส้นทางโบราณวัดผาลาด หรือเขตเมืองเก่าเชียงใหม่ สามารถใช้หน้านี้วางแผนตามรอยสถานที่จริงได้ครบจบในที่เดียว"
+        },
+        featured: {
+          label: { en: "Featured Mini-Series", th: "มินิซีรีส์แนะนำ" },
+          title: { en: "Wat Phra That Doi Suthep", th: "วัดพระธาตุดอยสุเทพราชวรวิหาร" },
+          desc: {
+            en: "Separating the threads of legend and archaeological evidence—from the 14th-century White Elephant tradition to the 16th-century architectural expansion and Kruba Srivichai's 1934 road of faith.",
+            th: "แยกแยะตำนานช้างเผือกออกจากหลักฐานทางโบราณคดี ตั้งแต่จุดเริ่มต้นสมัยพญากือนา การขยายองค์พระธาตุสมัยพระเมืองเกษเกล้า จนถึงถนนแห่งศรัทธาของครูบาศรีวิชัยในปี พ.ศ. 2477"
+          },
+          tags: {
+            en: ["3-Part Series", "Chiang Mai, Lanna"],
+            th: ["มินิซีรีส์ 3 ตอน", "เชียงใหม่, ล้านนา"]
+          }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และเส้นทางมรดก" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Doi Suthep, Wat Pha Lat & Old City Tours", th: "ทัวร์ดอยสุเทพ วัดผาลาด และวัดโบราณเมืองเก่า" },
+            desc: {
+              en: "Walk the historic 14th-century Monk's Trail to Wat Pha Lat, visit Wat Phra That Doi Suthep, or explore Chiang Mai's ancient Lanna temples with a local guide.",
+              th: "เดินตามเส้นทางโบราณวัดผาลาด (Monk's Trail) ขึ้นนมัสการวัดพระธาตุดอยสุเทพ หรือชมวัดสำคัญในเขตเมืองเก่าเชียงใหม่พร้อมไกด์ท้องถิ่น"
+            },
+            cta: { en: "Browse Chiang Mai Heritage Tours", th: "ดูทัวร์ประวัติศาสตร์เชียงใหม่" },
+            subId: "web_chiangmai_tours",
+            url: "",
+            hint: "Copy the Chiang Mai / Doi Suthep tours URL from the browser Address Bar on Klook or GetYourGuide, then generate a Deep Link in Travelpayouts."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Bangkok to Chiang Mai (Train, Bus & Flight)", th: "ตั๋วเดินทาง กรุงเทพฯ – เชียงใหม่ (รถไฟ รถทัวร์ เครื่องบิน)" },
+            desc: {
+              en: "Compare schedules and book overnight sleeper trains, domestic flights, or express buses from Bangkok to Chiang Mai—and onward routes to Lamphun or Pai.",
+              th: "เปรียบเทียบตารางเวลาและจองตั๋วรถไฟตู้นอน เที่ยวบิน หรือรถบัสจากกรุงเทพฯ สู่เชียงใหม่ รวมถึงเส้นทางต่อไปลำพูนและปาย"
+            },
+            cta: { en: "Check Bangkok → Chiang Mai Routes", th: "เช็กตารางเดินทาง กรุงเทพฯ → เชียงใหม่" },
+            subId: "web_chiangmai_12go",
+            url: "",
+            hint: "Copy the Bangkok → Chiang Mai route URL from 12Go Asia and generate a Deep Link in Travelpayouts."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Boutique Lanna Hotels in Old City", th: "โรงแรมบูติกสไตล์ล้านนา ย่านคูเมืองเก่า" },
+            desc: {
+              en: "Stay within walking distance of Chiang Mai's historic red-brick walls, moat, and Chang Phuak Gate—an ideal base for morning trips up Doi Suthep.",
+              th: "พักใกล้กำแพงเมืองเก่า คูเมือง และประตูช้างเผือก เดินทางสะดวกทั้งเที่ยวชมวัดในเมืองและขึ้นดอยสุเทพยามเช้า"
+            },
+            cta: { en: "Explore Chiang Mai Old City Stays", th: "ค้นหาที่พักเมืองเก่าเชียงใหม่" },
+            subId: "web_chiangmai_hotels",
+            url: "",
+            hint: "Copy the Chiang Mai Old City search results URL from Agoda or Trip.com and generate a Deep Link in Travelpayouts."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: {
+              en: "Set up reliable mobile data before you land in Thailand for offline maps, temple audio guides, and navigating the mountain trails around Chiang Mai.",
+              th: "เปิดใช้งานอินเทอร์เน็ตความเร็วสูงทันทีเมื่อเดินทางถึงไทย เหมาะสำหรับผู้ชมต่างชาติที่วางแผนเที่ยวเชียงใหม่และภาคเหนือ"
+            },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_chiangmai_esim",
+            url: "",
+            hint: "Copy the Thailand eSIM page URL from Airalo or Yesim and generate a Deep Link in Travelpayouts."
+          }
+        ],
+        filters: [
+          { id: "all", label: { en: "All Sites", th: "ทั้งหมด" } },
+          { id: "mountain", label: { en: "Doi Suthep Mountain", th: "โซนดอยสุเทพ" } },
+          { id: "city", label: { en: "Old City & Foothills", th: "เมืองเก่าและเชิงดอย" } }
+        ],
+        sites: [
+          {
+            area: "mountain",
+            meta: { en: "Doi Suthep Summit • 14th–19th Century Evolution", th: "ยอดดอยสุเทพ • พัฒนาการ พ.ศ. 1926–2348" },
+            title: { en: "Wat Phra That Doi Suthep", th: "วัดพระธาตุดอยสุเทพราชวรวิหาร" },
+            desc: {
+              en: "Founded under King Keu Na (c. 1383–1386 AD), expanded into its 12-sided form under King Mueang Ket Klao (1525–1526 AD), clad in Thong Changko gold plates under King Mekuti (1557 AD), and restored by King Kawila (1805 AD).",
+              th: "สร้างขึ้นในสมัยพญากือนา (ราว พ.ศ. 1926–1929) ขยายเป็นทรงสิบสองเหลี่ยมสมัยพระเมืองเกษเกล้า (พ.ศ. 2068–2069) หุ้มทองจังโกสมัยพระเมกุฏิ (พ.ศ. 2100) และบูรณะครั้งใหญ่สมัยพระเจ้ากาวิละ (พ.ศ. 2348)"
+            }
+          },
+          {
+            area: "mountain",
+            meta: { en: "Doi Suthep Slope • 14th-Century Pilgrimage Route", th: "ลาดเขาดอยสุเทพ • เส้นทางจาริกแสวงบุญโบราณ" },
+            title: { en: "Wat Pha Lat & The Monk's Trail", th: "วัดผาลาด และเส้นทางโบราณผาลาด" },
+            desc: {
+              en: "One of four ancient pilgrimage footpaths identified by archaeological surveys. Travelers once rested at this quiet forest sanctuary beside mountain waterfalls before ascending to the summit.",
+              th: "หนึ่งใน 4 เส้นทางขึ้นนมัสการพระธาตุโบราณจากการสำรวจทางโบราณคดี เคยเป็นจุดพักระหว่างทางอันสงบกลางป่าและน้ำตกก่อนเดินเท้าขึ้นสู่ยอดดอย"
+            }
+          },
+          {
+            area: "city",
+            meta: { en: "Doi Suthep Foothills • 1934–1935 AD", th: "เชิงดอยสุเทพ • พ.ศ. 2477–2478" },
+            title: { en: "Sriwichai Road & Wat Sri Soda", th: "ถนนศรีวิชัย และวัดศรีโสดา" },
+            desc: {
+              en: "Starting point of the historic 11-kilometer mountain road hand-carved in 4 months and 22 days by thousands of Lanna volunteers led by Kruba Srivichai without central government funding.",
+              th: "จุดเริ่มต้นถนนประวัติศาสตร์ขึ้นดอยสุเทพที่ครูบาศรีวิชัยและชาวล้านนาร่วมแรงร่วมใจสร้างด้วยมือเปล่าเสร็จสิ้นภายใน 4 เดือน 22 วัน"
+            }
+          },
+          {
+            area: "city",
+            meta: { en: "Chiang Mai West • Mangrai Dynasty", th: "ฝั่งตะวันตกเมืองเชียงใหม่ • ราชวงศ์มังราย" },
+            title: { en: "Wat Suan Dok & Wat Umong", th: "วัดสวนดอก และวัดอุโมงค์" },
+            desc: {
+              en: "Royal and forest monasteries at the foot of Doi Suthep closely tied to the spread of Lanna Buddhism, the Buddha relic tradition under King Keu Na, and ancient foothill pilgrimage routes.",
+              th: "อารามสำคัญบริเวณเชิงดอยสุเทพที่มีความเชื่อมโยงอย่างใกล้ชิดกับตำนานพระบรมสารีริกธาตุสมัยพญากือนา และเส้นทางโบราณสายห้วยอุโมงค์"
+            }
+          }
+        ]
+      },
+
+      "chiang-rai": {
+        name: { en: "Chiang Rai", th: "เชียงราย" },
+        heroTitle: { en: "Explore Chiang Rai Beyond the Legend", th: "ตามรอยเชียงราย ดินแดนต้นกำเนิดอาณาจักรล้านนา" },
+        heroDesc: {
+          en: "A reusable companion guide for Amonr Documentary episodes set in Chiang Rai—Northern Thailand's historic frontier of early Lanna kingdoms, ancient river cities, and mountain heritage.",
+          th: "คู่มือเดินทางสำหรับผู้ชมสารคดีจังหวัดเชียงราย ช่อง Amonr Documentary ใช้ซ้ำได้กับทุกคลิปทั้งเมืองโบราณ ลุ่มน้ำกก และมรดกทางวัฒนธรรมล้านนา"
+        },
+        featured: {
+          label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
+          title: { en: "Chiang Rai Documentary Companion", th: "คู่มือประกอบสารคดีเชียงราย" },
+          desc: {
+            en: "One permanent link for all Chiang Rai episodes. Add your Chiang Rai Travelpayouts Deep Links once and reuse this tab across every video.",
+            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดเชียงราย วางลิงก์ Travelpayouts ครั้งเดียวและใช้ซ้ำได้ทุกตอน"
+          },
+          tags: { en: ["Reusable Hub", "Chiang Rai, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "เชียงราย, ล้านนา"] }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และมรดกวัฒนธรรม" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Chiang Rai Cultural & Temple Tours", th: "ทัวร์วัดและแหล่งประวัติศาสตร์เชียงราย" },
+            desc: { en: "Explore Chiang Rai's historic temples, ancient Lanna heritage sites, and northern mountain routes with local guides.", th: "เยี่ยมชมวัดสำคัญ เมืองโบราณ และเส้นทางวัฒนธรรมในเชียงรายพร้อมไกด์ท้องถิ่น" },
+            cta: { en: "Browse Chiang Rai Tours", th: "ดูทัวร์เชียงราย" },
+            subId: "web_chiangrai_tours",
+            url: "",
+            hint: "Copy the Chiang Rai tours category URL from Klook or GetYourGuide and generate a Deep Link in Travelpayouts."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Chiang Mai / Bangkok to Chiang Rai", th: "เดินทางไปเชียงราย (จากกรุงเทพฯ / เชียงใหม่)" },
+            desc: { en: "Compare and book intercity buses, minivans, and domestic flights connecting Bangkok or Chiang Mai to Chiang Rai.", th: "เปรียบเทียบและจองรถบัส รถตู้ หรือเที่ยวบินเชื่อมระหว่างกรุงเทพฯ เชียงใหม่ และเชียงราย" },
+            cta: { en: "Check Chiang Rai Transport Routes", th: "เช็กเส้นทางไปเชียงราย" },
+            subId: "web_chiangrai_12go",
+            url: "",
+            hint: "Copy the Chiang Mai → Chiang Rai or Bangkok → Chiang Rai route URL from 12Go Asia."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Chiang Rai City & Riverside Stays", th: "ที่พักในตัวเมืองและริมน้ำกก เชียงราย" },
+            desc: { en: "Find comfortable boutique stays near Chiang Rai's historic center and the Kok River.", th: "ค้นหาโรงแรมและที่พักบรรยากาศดีใกล้ย่านเมืองเก่าและริมแม่น้ำกก" },
+            cta: { en: "Explore Chiang Rai Stays", th: "ค้นหาที่พักเชียงราย" },
+            subId: "web_chiangrai_hotels",
+            url: "",
+            hint: "Copy the Chiang Rai hotels search results URL from Agoda or Trip.com."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: { en: "Stay connected across Northern Thailand's mountain roads and borderlands with an instant Thailand eSIM.", th: "เชื่อมต่ออินเทอร์เน็ตได้สะดวกตลอดการเดินทางในเชียงรายและพื้นที่ชายแดนภาคเหนือ" },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_chiangrai_esim",
+            url: "",
+            hint: "Reuse your Thailand eSIM Deep Link from Airalo or Yesim."
+          }
+        ],
+        filters: [],
+        sites: []
+      },
+
+      "lamphun": {
+        name: { en: "Lamphun", th: "ลำพูน" },
+        heroTitle: { en: "Explore Lamphun Beyond the Legend", th: "ตามรอยลำพูน มรดกหริภุญไชยและล้านนาโบราณ" },
+        heroDesc: {
+          en: "A reusable companion guide for Amonr Documentary episodes exploring Lamphun—ancient Hariphunchai, Mon-Lanna heritage, and historic temples just south of Chiang Mai.",
+          th: "คู่มือเดินทางสำหรับผู้ชมสารคดีจังหวัดลำพูน ช่อง Amonr Documentary ตามรอยนครหริภุญไชยและวัดโบราณทางตอนใต้ของเชียงใหม่"
+        },
+        featured: {
+          label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
+          title: { en: "Lamphun Documentary Companion", th: "คู่มือประกอบสารคดีลำพูน" },
+          desc: {
+            en: "One permanent link for all Lamphun episodes. Reuse this tab across YouTube and Facebook without creating a new landing page for each video.",
+            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดลำพูน ใช้ซ้ำได้ทั้ง YouTube และ Facebook"
+          },
+          tags: { en: ["Reusable Hub", "Lamphun, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "ลำพูน, ล้านนา"] }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และมรดกวัฒนธรรม" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Lamphun & Hariphunchai Heritage Tours", th: "ทัวร์ประวัติศาสตร์ลำพูนและหริภุญไชย" },
+            desc: { en: "Discover Lamphun's ancient temples and historical landmarks on a day trip from Chiang Mai or with a local guide.", th: "ท่องเที่ยววัดโบราณและแหล่งประวัติศาสตร์ลำพูนแบบไปเช้าเย็นกลับจากเชียงใหม่" },
+            cta: { en: "Browse Lamphun Heritage Tours", th: "ดูทัวร์ลำพูน" },
+            subId: "web_lamphun_tours",
+            url: "",
+            hint: "Copy the Lamphun tours URL from Klook or GetYourGuide."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Bangkok & Chiang Mai to Lamphun", th: "เดินทางไปลำพูน (รถไฟและรถโดยสาร)" },
+            desc: { en: "Compare train, bus, and minivan schedules connecting Bangkok or Chiang Mai to Lamphun.", th: "เช็กตารางรถไฟสายเหนือและรถโดยสารเชื่อมกรุงเทพฯ เชียงใหม่ และลำพูน" },
+            cta: { en: "Check Lamphun Transport Routes", th: "เช็กเส้นทางไปลำพูน" },
+            subId: "web_lamphun_12go",
+            url: "",
+            hint: "Copy the Bangkok → Lamphun or Chiang Mai → Lamphun route URL from 12Go Asia."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Lamphun Old Town Stays", th: "ที่พักย่านเมืองเก่าลำพูน" },
+            desc: { en: "Quiet local guesthouses and boutique hotels near Lamphun's historic moat and temple district.", th: "เกสต์เฮาส์และโรงแรมเงียบสงบใกล้คูเมืองและเขตวัดโบราณลำพูน" },
+            cta: { en: "Explore Lamphun Stays", th: "ค้นหาที่พักลำพูน" },
+            subId: "web_lamphun_hotels",
+            url: "",
+            hint: "Copy the Lamphun hotels search results URL from Agoda or Trip.com."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: { en: "Reliable mobile data for navigating Lamphun's historic temples and surrounding Lanna towns.", th: "ใช้งานแผนที่และอินเทอร์เน็ตได้ต่อเนื่องตลอดทริปลำพูนและภาคเหนือ" },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_lamphun_esim",
+            url: "",
+            hint: "Reuse your Thailand eSIM Deep Link from Airalo or Yesim."
+          }
+        ],
+        filters: [],
+        sites: []
+      },
+
+      "lampang": {
+        name: { en: "Lampang", th: "ลำปาง" },
+        heroTitle: { en: "Explore Lampang Beyond the Legend", th: "ตามรอยลำปาง มรดกสถาปัตยกรรมไม้และนครโบราณ" },
+        heroDesc: {
+          en: "A reusable companion guide for Amonr Documentary episodes set in Lampang—celebrated for its historic Lanna timber architecture, ancient stupas, and railway-era heritage.",
+          th: "คู่มือเดินทางสำหรับผู้ชมสารคดีจังหวัดลำปาง ช่อง Amonr Documentary สัมผัสวัดไม้ล้านนา พระธาตุโบราณ และมรดกยุคทางรถไฟสายเหนือ"
+        },
+        featured: {
+          label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
+          title: { en: "Lampang Documentary Companion", th: "คู่มือประกอบสารคดีลำปาง" },
+          desc: {
+            en: "One permanent link for all Lampang episodes. Configure your 4 Travelpayouts Deep Links once and point every Lampang clip here.",
+            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดลำปาง ตั้งค่าลิงก์ 4 หมวดครั้งเดียวใช้ได้ตลอดปี"
+          },
+          tags: { en: ["Reusable Hub", "Lampang, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "ลำปาง, ล้านนา"] }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และมรดกวัฒนธรรม" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Lampang Temple & Heritage Tours", th: "ทัวร์วัดและย่านประวัติศาสตร์ลำปาง" },
+            desc: { en: "Visit Lampang's historic Lanna temples, heritage districts, and cultural landmarks with local guides.", th: "เที่ยวชมวัดโบราณ ย่านเมืองเก่า และสถาปัตยกรรมล้านนาในลำปาง" },
+            cta: { en: "Browse Lampang Tours", th: "ดูทัวร์ลำปาง" },
+            subId: "web_lampang_tours",
+            url: "",
+            hint: "Copy the Lampang tours URL from Klook or GetYourGuide."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Bangkok & Chiang Mai to Lampang", th: "เดินทางไปลำปาง (รถไฟ รถทัวร์ เครื่องบิน)" },
+            desc: { en: "Compare Northern Line trains, buses, and flights to Lampang.", th: "เปรียบเทียบตารางรถไฟสายเหนือ รถโดยสาร และเที่ยวบินสู่จังหวัดลำปาง" },
+            cta: { en: "Check Lampang Transport Routes", th: "เช็กเส้นทางไปลำปาง" },
+            subId: "web_lampang_12go",
+            url: "",
+            hint: "Copy the Bangkok → Lampang or Chiang Mai → Lampang route URL from 12Go Asia."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Lampang Heritage & Riverside Stays", th: "ที่พักริมน้ำวังและย่านเมืองเก่าลำปาง" },
+            desc: { en: "Charming boutique hotels and guesthouses near the Wang River and Lampang's old town.", th: "โรงแรมบูติกและบ้านพักบรรยากาศอบอุ่นใกล้แม่น้ำวังและกาดกองต้า" },
+            cta: { en: "Explore Lampang Stays", th: "ค้นหาที่พักลำปาง" },
+            subId: "web_lampang_hotels",
+            url: "",
+            hint: "Copy the Lampang hotels search results URL from Agoda or Trip.com."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: { en: "Stay connected across Lampang and Northern Thailand with an instant tourist eSIM.", th: "อินเทอร์เน็ตพร้อมใช้งานสำหรับนักท่องเที่ยวที่เดินทางในลำปางและภาคเหนือ" },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_lampang_esim",
+            url: "",
+            hint: "Reuse your Thailand eSIM Deep Link from Airalo or Yesim."
+          }
+        ],
+        filters: [],
+        sites: []
+      },
+
+      "nan": {
+        name: { en: "Nan", th: "น่าน" },
+        heroTitle: { en: "Explore Nan Beyond the Legend", th: "ตามรอยน่าน หุบเขาแห่งจิตรกรรมและล้านนาตะวันออก" },
+        heroDesc: {
+          en: "A reusable companion guide for Amonr Documentary episodes set in Nan—the quiet eastern Lanna valley known for its historic murals, ancient temples, and mountain culture.",
+          th: "คู่มือเดินทางสำหรับผู้ชมสารคดีจังหวัดน่าน ช่อง Amonr Documentary สัมผัสจิตรกรรมฝาผนังโบราณ วัดเก่าแก่ และวัฒนธรรมหุบเขาตะวันออก"
+        },
+        featured: {
+          label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
+          title: { en: "Nan Documentary Companion", th: "คู่มือประกอบสารคดีน่าน" },
+          desc: {
+            en: "One permanent link for all Nan episodes. Add your Nan Travelpayouts Deep Links once and reuse this tab for every clip.",
+            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดน่าน วางลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+          },
+          tags: { en: ["Reusable Hub", "Nan, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "น่าน, ล้านนา"] }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และมรดกวัฒนธรรม" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Nan Cultural & Old Town Tours", th: "ทัวร์วัฒนธรรมและเมืองเก่าน่าน" },
+            desc: { en: "Explore Nan's historic temples, mural heritage, and scenic northern valleys.", th: "เที่ยวชมวัดโบราณ งานจิตรกรรม และเส้นทางธรรมชาติในจังหวัดน่าน" },
+            cta: { en: "Browse Nan Tours", th: "ดูทัวร์น่าน" },
+            subId: "web_nan_tours",
+            url: "",
+            hint: "Copy the Nan tours URL from Klook or GetYourGuide."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Bangkok & Chiang Mai to Nan", th: "เดินทางไปน่าน (เที่ยวบินและรถทัวร์)" },
+            desc: { en: "Compare domestic flights and intercity buses from Bangkok or Chiang Mai to Nan.", th: "เปรียบเทียบเที่ยวบินและรถโดยสารจากกรุงเทพฯ หรือเชียงใหม่สู่จังหวัดน่าน" },
+            cta: { en: "Check Nan Transport Routes", th: "เช็กเส้นทางไปน่าน" },
+            subId: "web_nan_12go",
+            url: "",
+            hint: "Copy the Bangkok → Nan or Chiang Mai → Nan route URL from 12Go Asia."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Nan Old Town & Valley Stays", th: "ที่พักเมืองเก่าน่านและโซนภูเขา" },
+            desc: { en: "Peaceful boutique stays near Nan's historic temple district and mountain viewpoints.", th: "ที่พักเงียบสงบใกล้ย่านวัดสำคัญในตัวเมืองและจุดชมวิวขุนเขาน่าน" },
+            cta: { en: "Explore Nan Stays", th: "ค้นหาที่พักน่าน" },
+            subId: "web_nan_hotels",
+            url: "",
+            hint: "Copy the Nan hotels search results URL from Agoda or Trip.com."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: { en: "Reliable mobile data for traveling through Nan's historic town and mountain roads.", th: "เชื่อมต่ออินเทอร์เน็ตได้สะดวกตลอดการเดินทางในเมืองน่านและเส้นทางภูเขา" },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_nan_esim",
+            url: "",
+            hint: "Reuse your Thailand eSIM Deep Link from Airalo or Yesim."
+          }
+        ],
+        filters: [],
+        sites: []
+      },
+
+      "phrae": {
+        name: { en: "Phrae", th: "แพร่" },
+        heroTitle: { en: "Explore Phrae Beyond the Legend", th: "ตามรอยแพร่ เมืองเก่าล้านนาตะวันออกและคุ้มเจ้าหลวง" },
+        heroDesc: {
+          en: "A reusable companion guide for Amonr Documentary episodes set in Phrae—historic eastern Lanna town known for its heritage teak mansions, ancient city walls, and revered temples.",
+          th: "คู่มือเดินทางสำหรับผู้ชมสารคดีจังหวัดแพร่ ช่อง Amonr Documentary ชมสถาปัตยกรรมเรือนไม้สัก กำแพงเมืองเก่า และวัดสำคัญแห่งล้านนาตะวันออก"
+        },
+        featured: {
+          label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
+          title: { en: "Phrae Documentary Companion", th: "คู่มือประกอบสารคดีแพร่" },
+          desc: {
+            en: "One permanent link for all Phrae episodes. Add your Phrae Travelpayouts Deep Links once and reuse this tab across every video.",
+            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดแพร่ วางลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+          },
+          tags: { en: ["Reusable Hub", "Phrae, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "แพร่, ล้านนา"] }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และมรดกวัฒนธรรม" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Phrae Heritage & Old Town Tours", th: "ทัวร์เมืองเก่าและแหล่งประวัติศาสตร์แพร่" },
+            desc: { en: "Explore Phrae's historic temples, traditional teak architecture, and local Lanna cultural sites.", th: "เยี่ยมชมวัดโบราณ คุ้มไม้สักเก่าแก่ และแหล่งวัฒนธรรมเมืองแพร่" },
+            cta: { en: "Browse Phrae Tours", th: "ดูทัวร์แพร่" },
+            subId: "web_phrae_tours",
+            url: "",
+            hint: "Copy the Phrae tours URL from Klook or GetYourGuide."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Bangkok & Chiang Mai to Phrae", th: "เดินทางไปแพร่ (รถไฟเด่นชัย รถทัวร์ เครื่องบิน)" },
+            desc: { en: "Compare trains (via Den Chai), buses, and flights connecting Bangkok or Chiang Mai to Phrae.", th: "เปรียบเทียบรถไฟสายเหนือ (ลงสถานีเด่นชัย) รถโดยสาร และเที่ยวบินสู่แพร่" },
+            cta: { en: "Check Phrae Transport Routes", th: "เช็กเส้นทางไปแพร่" },
+            subId: "web_phrae_12go",
+            url: "",
+            hint: "Copy the Bangkok → Phrae or Chiang Mai → Phrae route URL from 12Go Asia."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Phrae Old Town & Heritage Stays", th: "ที่พักย่านเมืองเก่าแพร่" },
+            desc: { en: "Boutique guesthouses and heritage hotels near Phrae's historic moat and old town.", th: "โรงแรมบูติกและที่พักสไตล์ล้านนาใกล้คูเมืองและย่านเมืองเก่าแพร่" },
+            cta: { en: "Explore Phrae Stays", th: "ค้นหาที่พักแพร่" },
+            subId: "web_phrae_hotels",
+            url: "",
+            hint: "Copy the Phrae hotels search results URL from Agoda or Trip.com."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: { en: "Stay connected across Phrae and Northern Thailand with an instant Thailand tourist eSIM.", th: "ใช้งานอินเทอร์เน็ตได้สะดวกตลอดการเดินทางในจังหวัดแพร่และภาคเหนือ" },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_phrae_esim",
+            url: "",
+            hint: "Reuse your Thailand eSIM Deep Link from Airalo or Yesim."
+          }
+        ],
+        filters: [],
+        sites: []
+      },
+
+      "phayao": {
+        name: { en: "Phayao", th: "พะเยา" },
+        heroTitle: { en: "Explore Phayao Beyond the Legend", th: "ตามรอยพะเยา อาณาจักรโบราณริมกว๊านและมรดกหินทราย" },
+        heroDesc: {
+          en: "A reusable companion guide for Amonr Documentary episodes set in Phayao—the historic lakeside kingdom of northern Lanna with ancient sandstone heritage and tranquil mountain views.",
+          th: "คู่มือเดินทางสำหรับผู้ชมสารคดีจังหวัดพะเยา ช่อง Amonr Documentary สัมผัสประวัติศาสตร์อาณาจักรภูกามยาว ศิลปะหินทราย และวิถีชีวิตริมกว๊านพะเยา"
+        },
+        featured: {
+          label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
+          title: { en: "Phayao Documentary Companion", th: "คู่มือประกอบสารคดีพะเยา" },
+          desc: {
+            en: "One permanent link for all Phayao episodes. Configure your 4 Travelpayouts Deep Links once and reuse this tab for every clip.",
+            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดพะเยา ตั้งค่าลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+          },
+          tags: { en: ["Reusable Hub", "Phayao, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "พะเยา, ล้านนา"] }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และมรดกวัฒนธรรม" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Phayao Cultural & Lakeside Tours", th: "ทัวร์วัฒนธรรมและกว๊านพะเยา" },
+            desc: { en: "Discover Phayao's historic temples, lakeside landmarks, and northern Lanna heritage routes.", th: "เที่ยวชมวัดโบราณ แหล่งประวัติศาสตร์ และบรรยากาศริมกว๊านพะเยา" },
+            cta: { en: "Browse Phayao Tours", th: "ดูทัวร์พะเยา" },
+            subId: "web_phayao_tours",
+            url: "",
+            hint: "Copy the Phayao tours URL from Klook or GetYourGuide."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Bangkok & Chiang Mai to Phayao", th: "เดินทางไปพะเยา (รถทัวร์และรถตู้)" },
+            desc: { en: "Compare intercity buses and minivans connecting Bangkok, Chiang Mai, or Chiang Rai to Phayao.", th: "เปรียบเทียบรถโดยสารและรถตู้เชื่อมกรุงเทพฯ เชียงใหม่ เชียงราย และพะเยา" },
+            cta: { en: "Check Phayao Transport Routes", th: "เช็กเส้นทางไปพะเยา" },
+            subId: "web_phayao_12go",
+            url: "",
+            hint: "Copy the Chiang Mai → Phayao or Bangkok → Phayao route URL from 12Go Asia."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Kwan Phayao & Town Stays", th: "ที่พักริมกว๊านและในตัวเมืองพะเยา" },
+            desc: { en: "Relaxing lakeside hotels and local boutique stays in Phayao.", th: "โรงแรมวิวริมกว๊านพะเยาและที่พักบรรยากาศเงียบสงบในตัวเมือง" },
+            cta: { en: "Explore Phayao Stays", th: "ค้นหาที่พักพะเยา" },
+            subId: "web_phayao_hotels",
+            url: "",
+            hint: "Copy the Phayao hotels search results URL from Agoda or Trip.com."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: { en: "Reliable mobile data for exploring Phayao's historic temples and northern valleys.", th: "ใช้งานอินเทอร์เน็ตได้ต่อเนื่องตลอดการเดินทางในจังหวัดพะเยาและภาคเหนือ" },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_phayao_esim",
+            url: "",
+            hint: "Reuse your Thailand eSIM Deep Link from Airalo or Yesim."
+          }
+        ],
+        filters: [],
+        sites: []
+      },
+
+      "mae-hong-son": {
+        name: { en: "Mae Hong Son", th: "แม่ฮ่องสอน" },
+        heroTitle: { en: "Explore Mae Hong Son Beyond the Legend", th: "ตามรอยแม่ฮ่องสอน เมืองสามหมอกและวัฒนธรรมไทใหญ่-ล้านนา" },
+        heroDesc: {
+          en: "A reusable companion guide for Amonr Documentary episodes set in Mae Hong Son—the mist-wrapped western frontier of Tai Yai and Lanna mountain heritage.",
+          th: "คู่มือเดินทางสำหรับผู้ชมสารคดีจังหวัดแม่ฮ่องสอนและปาย ช่อง Amonr Documentary สัมผัสศิลปะไทใหญ่ วัดกลางหุบเขา และเส้นทางประวัติศาสตร์ภาคเหนือฝั่งตะวันตก"
+        },
+        featured: {
+          label: { en: "Lanna Province Hub", th: "ศูนย์รวมข้อมูลจังหวัด" },
+          title: { en: "Mae Hong Son Documentary Companion", th: "คู่มือประกอบสารคดีแม่ฮ่องสอน" },
+          desc: {
+            en: "One permanent link for all Mae Hong Son & Pai episodes. Add your Travelpayouts Deep Links once and reuse this tab across every video.",
+            th: "ลิงก์ถาวรหน้าเดียวสำหรับทุกคลิปในจังหวัดแม่ฮ่องสอนและปาย วางลิงก์ครั้งเดียวใช้ซ้ำได้ทุกตอน"
+          },
+          tags: { en: ["Reusable Hub", "Mae Hong Son, Lanna"], th: ["ใช้ซ้ำได้ทุกคลิป", "แม่ฮ่องสอน, ล้านนา"] }
+        },
+        essentials: [
+          {
+            key: "tours",
+            category: { en: "Tours & Heritage", th: "ทัวร์และมรดกวัฒนธรรม" },
+            partner: "Klook / GetYourGuide",
+            title: { en: "Mae Hong Son & Pai Cultural Tours", th: "ทัวร์วัฒนธรรมแม่ฮ่องสอนและปาย" },
+            desc: { en: "Explore Mae Hong Son's Shan-Lanna temples, mountain villages, and scenic highland loops with local guides.", th: "ท่องเที่ยววัดศิลปะไทใหญ่ หมู่บ้านกลางหุบเขา และเส้นทางวงกลมแม่ฮ่องสอน-ปาย" },
+            cta: { en: "Browse Mae Hong Son Tours", th: "ดูทัวร์แม่ฮ่องสอนและปาย" },
+            subId: "web_maehongson_tours",
+            url: "",
+            hint: "Copy the Mae Hong Son / Pai tours URL from Klook or GetYourGuide."
+          },
+          {
+            key: "transport",
+            category: { en: "Transport", th: "การเดินทาง" },
+            partner: "12Go Asia",
+            title: { en: "Chiang Mai to Pai & Mae Hong Son", th: "เดินทาง เชียงใหม่ – ปาย – แม่ฮ่องสอน" },
+            desc: { en: "Compare minivans, buses, and regional routes connecting Chiang Mai to Pai and Mae Hong Son.", th: "เปรียบเทียบรถตู้และรถโดยสารจากเชียงใหม่สู่ปายและตัวเมืองแม่ฮ่องสอน" },
+            cta: { en: "Check Mae Hong Son Routes", th: "เช็กเส้นทางไปแม่ฮ่องสอน" },
+            subId: "web_maehongson_12go",
+            url: "",
+            hint: "Copy the Chiang Mai → Mae Hong Son or Chiang Mai → Pai route URL from 12Go Asia."
+          },
+          {
+            key: "hotels",
+            category: { en: "Where to Stay", th: "ที่พักแนะนำ" },
+            partner: "Agoda / Trip.com",
+            title: { en: "Mae Hong Son & Pai Mountain Stays", th: "ที่พักแม่ฮ่องสอนและปาย" },
+            desc: { en: "Peaceful lakeside guesthouses, boutique resorts, and highland retreats across Mae Hong Son.", th: "รีสอร์ตกลางหุบเขาและเกสต์เฮาส์ริมหนองจองคำในแม่ฮ่องสอนและปาย" },
+            cta: { en: "Explore Mae Hong Son Stays", th: "ค้นหาที่พักแม่ฮ่องสอน" },
+            subId: "web_maehongson_hotels",
+            url: "",
+            hint: "Copy the Mae Hong Son or Pai hotels search results URL from Agoda or Trip.com."
+          },
+          {
+            key: "esim",
+            category: { en: "Connectivity", th: "อินเทอร์เน็ตท่องเที่ยว" },
+            partner: "Airalo / Yesim",
+            title: { en: "Thailand Tourist eSIM", th: "eSIM อินเทอร์เน็ตสำหรับนักท่องเที่ยวในไทย" },
+            desc: { en: "Stay connected along the winding mountain roads of Mae Hong Son and Pai with a Thailand eSIM.", th: "ใช้งานแผนที่และอินเทอร์เน็ตได้ต่อเนื่องตลอดเส้นทางขุนเขาแม่ฮ่องสอนและปาย" },
+            cta: { en: "Get a Thailand eSIM", th: "ดูแพ็กเกจ Thailand eSIM" },
+            subId: "web_maehongson_esim",
+            url: "",
+            hint: "Reuse your Thailand eSIM Deep Link from Airalo or Yesim."
+          }
+        ],
+        filters: [],
+        sites: []
+      }
+    };
+
+    let currentLang = "en";
+    let currentProvinceKey = "chiang-mai";
+    let currentSiteFilter = "all";
+
+    const provinceTabsContainer = document.getElementById("provinceTabs");
+    const langButtons = document.querySelectorAll(".lang-btn");
+    const affModal = document.getElementById("affiliateModal");
+    const affModalTitle = document.getElementById("affModalTitle");
+    const affModalBody = document.getElementById("affModalBody");
+    const privacyModal = document.getElementById("privacyModal");
+
+    function updateUrlParams() {
+      const urlHint = document.getElementById("urlHint");
+      urlHint.textContent = `/lanna?province=${currentProvinceKey}&lang=${currentLang}`;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("province", currentProvinceKey);
+        url.searchParams.set("lang", currentLang);
+        window.history.replaceState({}, "", url);
+      } catch (e) {
+        // Ignore history errors in sandboxed iframes
+      }
+    }
+
+    function renderProvinceTabs() {
+      provinceTabsContainer.innerHTML = Object.keys(PROVINCES).map((key) => {
+        const isActive = key === currentProvinceKey;
+        const label = PROVINCES[key].name[currentLang];
+        return `<button type="button" class="province-tab ${isActive ? "active" : ""}" data-province="${key}" role="tab" aria-selected="${isActive}">${label}</button>`;
+      }).join("");
+
+      provinceTabsContainer.querySelectorAll(".province-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentProvinceKey = btn.dataset.province;
+          currentSiteFilter = "all";
+          renderAll();
+          updateUrlParams();
+        });
+      });
+    }
+
+    function renderSites(data) {
+      const sitesGrid = document.getElementById("sitesGrid");
+      const t = UI[currentLang];
+      const provName = data.name[currentLang];
+
+      if (!data.sites || data.sites.length === 0) {
+        sitesGrid.style.gridTemplateColumns = "1fr";
+        sitesGrid.innerHTML = `
+          <div class="empty-sites">
+            <strong>${t.emptyTitle(provName)}</strong>
+            ${t.emptyBody(provName, currentProvinceKey)}
+          </div>
+        `;
+        return;
+      }
+
+      sitesGrid.style.gridTemplateColumns = "";
+      const filtered = data.sites.filter((s) => currentSiteFilter === "all" || s.area === currentSiteFilter);
+      sitesGrid.innerHTML = filtered.map((site) => `
+        <article class="site-card" data-area="${site.area}">
+          <div class="site-meta">${site.meta[currentLang]}</div>
+          <h3>${site.title[currentLang]}</h3>
+          <p>${site.desc[currentLang]}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderAll() {
+      const t = UI[currentLang];
+      const data = PROVINCES[currentProvinceKey] || PROVINCES["chiang-mai"];
+      const provName = data.name[currentLang];
+
+      document.documentElement.lang = currentLang;
+
+      // Update language toggle buttons
+      langButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      // Header & Static UI
+      document.getElementById("navEssentials").textContent = t.navEssentials;
+      document.getElementById("navSites").textContent = t.navSites;
+      document.getElementById("navDisclosure").textContent = t.navDisclosure;
+      document.getElementById("headerCta").textContent = t.headerCta;
+      document.getElementById("heroBtnPlan").textContent = t.heroBtnPlan;
+      document.getElementById("heroBtnSites").textContent = t.heroBtnSites;
+
+      // Hero & Featured Card
+      document.getElementById("heroEyebrow").textContent = `${t.heroEyebrowPrefix} • ${provName}`;
+      document.getElementById("heroTitle").textContent = data.heroTitle[currentLang];
+      document.getElementById("heroDesc").textContent = data.heroDesc[currentLang];
+      document.getElementById("featuredLabel").textContent = data.featured.label[currentLang];
+      document.getElementById("featuredTitle").textContent = data.featured.title[currentLang];
+      document.getElementById("featuredDesc").textContent = data.featured.desc[currentLang];
+      document.getElementById("featuredMeta").innerHTML = data.featured.tags[currentLang].map((tag) => `<span>${tag}</span>`).join("");
+
+      // Province Tabs
+      renderProvinceTabs();
+
+      // Travel Essentials
+      document.getElementById("essentialsKicker").textContent = t.essentialsKicker(provName);
+      document.getElementById("essentialsTitle").textContent = t.essentialsTitle(provName);
+      document.getElementById("essentialsDesc").textContent = t.essentialsDesc(provName);
+
+      const essentialsGrid = document.getElementById("essentialsGrid");
+      essentialsGrid.innerHTML = data.essentials.map((item) => `
+        <article class="essential-card">
+          <div>
+            <div class="card-top-row">
+              <span class="card-cat">${item.category[currentLang]}</span>
+              <span class="partner-name">${item.partner}</span>
+            </div>
+            <h3>${item.title[currentLang]}</h3>
+            <p>${item.desc[currentLang]}</p>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-primary card-btn" data-affiliate="${item.key}">
+              ${item.cta[currentLang]}
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      essentialsGrid.querySelectorAll("[data-affiliate]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = data.essentials.find((e) => e.key === btn.dataset.affiliate);
+          if (!item) return;
+
+          if (item.url && item.url.startsWith("https://")) {
+            window.open(item.url, "_blank", "noopener,noreferrer");
+            return;
+          }
+
+          affModalTitle.textContent = `${provName} — ${item.category[currentLang]} (${item.partner})`;
+          affModalBody.innerHTML = `
+            <p>${t.affReady}</p>
+            <p>${item.hint}</p>
+            <div class="code-snippet">PROVINCES["${currentProvinceKey}"].essentials[${data.essentials.indexOf(item)}].url = "YOUR_TRAVELPAYOUTS_DEEP_LINK";<br>// Recommended SubID: ${item.subId}</div>
+            <p>${t.affDeploy}</p>
+          `;
+          affModal.classList.add("open");
+        });
+      });
+
+      // Historic Sites Section
+      document.getElementById("sitesKicker").textContent = t.sitesKicker;
+      document.getElementById("sitesTitle").textContent = t.sitesTitle(provName);
+      document.getElementById("sitesDesc").textContent = data.sites.length > 0
+        ? t.sitesDescHasSites(provName)
+        : t.sitesDescEmpty(provName);
+
+      const siteFilterBar = document.getElementById("siteFilterBar");
+      if (data.filters.length > 0) {
+        siteFilterBar.style.display = "flex";
+        siteFilterBar.innerHTML = data.filters.map((f) => `
+          <button type="button" class="filter-btn ${f.id === currentSiteFilter ? "active" : ""}" data-filter="${f.id}">${f.label[currentLang]}</button>
+        `).join("");
+
+        siteFilterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentSiteFilter = btn.dataset.filter;
+            siteFilterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderSites(data);
+          });
+        });
+      } else {
+        siteFilterBar.style.display = "none";
+        siteFilterBar.innerHTML = "";
+      }
+
+      renderSites(data);
+
+      // Disclosure, Footer, Modals
+      document.getElementById("disclosureTitle").textContent = t.disclosureTitle;
+      document.getElementById("disclosureText").textContent = t.disclosureText;
+      document.getElementById("footerSub").textContent = t.footerSub;
+      document.getElementById("footerMainSite").textContent = t.footerMainSite;
+      document.getElementById("openPrivacyBtn").textContent = t.privacyBtn;
+      document.getElementById("affModalCloseBtn").textContent = t.closeBtn;
+      document.getElementById("privacyModalTitle").textContent = t.privacyTitle;
+      document.getElementById("privacyModalBody").innerHTML = t.privacyHtml;
+      document.getElementById("privacyModalCloseBtn").textContent = t.closeBtn;
+    }
+
+    // Language toggle click
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        renderAll();
+        updateUrlParams();
+      });
+    });
+
+    // Privacy Policy modal
+    document.getElementById("openPrivacyBtn").addEventListener("click", () => {
+      privacyModal.classList.add("open");
+    });
+
+    // Close modals
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        affModal.classList.remove("open");
+        privacyModal.classList.remove("open");
+      });
+    });
+
+    [affModal, privacyModal].forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        affModal.classList.remove("open");
+        privacyModal.classList.remove("open");
+      }
+    });
+
+    // Initial load: read ?province= and ?lang= query parameters
+    const params = new URLSearchParams(window.location.search);
+    const pParam = params.get("province");
+    const lParam = params.get("lang");
+    if (pParam && PROVINCES[pParam]) currentProvinceKey = pParam;
+    if (lParam === "th" || lParam === "en") currentLang = lParam;
+
+    renderAll();
+    updateUrlParams();
+  </script>
+</body>
+</html>
