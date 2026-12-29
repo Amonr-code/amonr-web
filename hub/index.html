@@ -1659,8 +1659,15 @@
       document.getElementById("essentialsTitle").textContent = t.essentialsTitle(provName);
       document.getElementById("essentialsDesc").textContent = t.essentialsDesc(provName);
 
+      const activeEssentials = data.essentials.filter((item) => item.url && item.url.startsWith("https://"));
+      const hasAffiliates = activeEssentials.length > 0;
+      ["essentials", "disclosure", "navEssentials", "navDisclosure", "heroBtnPlan"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = hasAffiliates ? "" : "none";
+      });
+
       const essentialsGrid = document.getElementById("essentialsGrid");
-      essentialsGrid.innerHTML = data.essentials.map((item) => `
+      essentialsGrid.innerHTML = activeEssentials.map((item) => `
         <article class="essential-card">
           <div>
             <div class="card-top-row">
@@ -1680,22 +1687,10 @@
 
       essentialsGrid.querySelectorAll("[data-affiliate]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const item = data.essentials.find((e) => e.key === btn.dataset.affiliate);
-          if (!item) return;
-
-          if (item.url && item.url.startsWith("https://")) {
+          const item = activeEssentials.find((e) => e.key === btn.dataset.affiliate);
+          if (item && item.url && item.url.startsWith("https://")) {
             window.open(item.url, "_blank", "noopener,noreferrer");
-            return;
           }
-
-          affModalTitle.textContent = `${provName} — ${item.category[currentLang]} (${item.partner})`;
-          affModalBody.innerHTML = `
-            <p>${t.affReady}</p>
-            <p>${item.hint}</p>
-            <div class="code-snippet">PROVINCES["${currentProvinceKey}"].essentials[${data.essentials.indexOf(item)}].url = "YOUR_TRAVELPAYOUTS_DEEP_LINK";<br>// Recommended SubID: ${item.subId}</div>
-            <p>${t.affDeploy}</p>
-          `;
-          affModal.classList.add("open");
         });
       });
 
